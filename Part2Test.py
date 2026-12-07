@@ -1,20 +1,18 @@
 import main
 
-# 1. Carrega o corpus real
 corpus = main.build_corpus("Presidential speeches", main.SPEECHES_DIR, main.CLEANED_DIR)
 
-# 2. Lista de perguntas em francês para testar
-perguntas = [
+questions = [
     "Peux-tu me dire comment une nation peut prendre soin du climat ?",
     "Pourquoi l'écologie est importante pour la France ?",
     "Quel est le rôle de la République ?",
-    "Palavra que nao existe xyz123",
+    "Comment la nation peut-elle protéger le climat et l'écologie ?",
 ]
 
-for pergunta in perguntas:
-    print(main.find_question_words_in_corpus(pergunta, corpus["vocabulary"], main.STOP_WORDS))
+for question in questions:
+    print(main.find_question_words_in_corpus(question, corpus["vocabulary"], main.STOP_WORDS))
     q_vec = main.calculate_question_tfidf(
-        pergunta,
+        question,
         corpus["vocabulary"],
         corpus["idf"],
         main.STOP_WORDS,
@@ -24,7 +22,7 @@ for pergunta in perguntas:
     word = main.get_highest_tfidf_word_in_question(q_vec, corpus["vocabulary"])
     sentence = main.get_sentence_with_highest_word_tfidf(raw_doc, word, main.SPEECHES_DIR )
 
-    print(f"Pergunta: {pergunta}")
+    print(f"Question: {question}")
     print(f"  -> Cleaned:  {cleaned_doc}")
     print(f"  -> Original: {raw_doc}\n")
     print(sentence)
